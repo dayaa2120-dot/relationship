@@ -1,0 +1,239 @@
+html_invitation = r"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Date Invitation</title>
+<style>
+  :root {
+    --bg-deep: #0b1110;
+    --bg-pine: #11201d;
+    --bg-velvet: #210c14;
+    --card-bg: rgba(18, 22, 24, 0.94);
+    --card-border: rgba(159, 31, 58, 0.45);
+    --crimson: #9f1f3a;
+    --crimson-glow: rgba(159, 31, 58, 0.42);
+    --mist: #d8dee0;
+    --muted: #8f9b9e;
+    --success-bg: rgba(34, 87, 68, 0.35);
+    --success-border: rgba(94, 184, 145, 0.55);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100%;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--mist);
+    background:
+      radial-gradient(circle at 20% 15%, rgba(36, 72, 62, 0.45), transparent 48%),
+      radial-gradient(circle at 82% 78%, rgba(120, 20, 44, 0.42), transparent 52%),
+      linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-pine) 52%, var(--bg-velvet) 100%);
+  }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 390px;
+    padding: 34px 24px 30px;
+    border-radius: 22px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.72),
+      0 0 36px rgba(125, 20, 44, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    text-align: center;
+  }
+
+  .emblem {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(159, 31, 58, 0.18);
+    border: 1px solid rgba(196, 52, 82, 0.45);
+    box-shadow: 0 0 22px var(--crimson-glow);
+    margin-bottom: 14px;
+    color: #d45b74;
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .kicker {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #d45b74;
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-size: 30px;
+    font-weight: normal;
+    color: #f2f5f6;
+    margin-bottom: 10px;
+  }
+
+  .subtitle {
+    font-size: 14.5px;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 22px;
+  }
+
+  .divider {
+    height: 1px;
+    width: 72%;
+    margin: 0 auto 20px;
+    background: linear-gradient(90deg, transparent, rgba(196, 52, 82, 0.55), transparent);
+  }
+
+  .details {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--mist);
+    margin-bottom: 24px;
+  }
+
+  .details strong {
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  button {
+    appearance: none;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 22px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    touch-action: manipulation;
+  }
+
+  #yesBtn {
+    background: linear-gradient(135deg, #b82544, #7a1229);
+    color: #fff;
+    box-shadow: 0 8px 22px rgba(159, 31, 58, 0.45);
+  }
+
+  #yesBtn:hover,
+  #yesBtn:active {
+    transform: translateY(-2px);
+  }
+
+  #noBtn {
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--muted);
+    border: 1px solid rgba(216, 222, 224, 0.2);
+  }
+
+  .response-box {
+    display: none;
+    margin-top: 18px;
+    padding: 13px 15px;
+    border-radius: 14px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .response-box.yes {
+    display: block;
+    background: var(--success-bg);
+    border: 1px solid var(--success-border);
+    color: #e2f5ec;
+  }
+
+  .response-box.no {
+    display: block;
+    background: rgba(159, 31, 58, 0.16);
+    border: 1px solid rgba(196, 52, 82, 0.4);
+    color: #f3d2d9;
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="emblem" aria-hidden="true">&#9830;</div>
+    <div class="kicker">After Dusk &bull; A Quiet Invite</div>
+    <h1>Meet Me Out</h1>
+    <p class="subtitle">Late-evening drinks, low lights &amp; zero rush</p>
+
+    <div class="divider"></div>
+
+    <div class="details">
+      <div><strong>Friday</strong> &bull; 8:30 PM</div>
+      <div><strong>Bethesda / Rockville</strong></div>
+    </div>
+
+    <div class="actions" id="actions">
+      <button id="yesBtn" type="button">Yes, I'm in</button>
+      <button id="noBtn" type="button">Not this time</button>
+    </div>
+
+    <div class="response-box" id="responseBox" role="status" aria-live="polite"></div>
+  </main>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const responseBox = document.getElementById("responseBox");
+    const actions = document.getElementById("actions");
+
+    let noAttempts = 0;
+    const noMessages = [
+      "Are you sure? Even Mystic Falls needs a night out.",
+      "That button looks a little hesitant... try the other one.",
+      "Fine, no pressure\u2014just let me know when you're free."
+    ];
+
+    yesBtn.addEventListener("click", () => {
+      responseBox.className = "response-box yes";
+      responseBox.textContent = "Locked in. Friday at 8:30 PM\u2014see you there.";
+      actions.style.display = "none";
+    });
+
+    noBtn.addEventListener("click", () => {
+      const msg = noMessages[Math.min(noAttempts, noMessages.length - 1)];
+      noAttempts += 1;
+      responseBox.className = "response-box no";
+      responseBox.textContent = msg;
+
+      if (noAttempts < 3) {
+        const shiftX = noAttempts % 2 === 1 ? 16 : -16;
+        noBtn.style.transform = `translateX(${shiftX}px)`;
+        setTimeout(() => {
+          noBtn.style.transform = "translateX(0px)";
+        }, 220);
+      }
+    });
+  </script>
+</body>
+</html>
