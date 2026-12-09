@@ -1,7 +1,7 @@
 import base64
 from IPython.display import display, HTML
 
-html_invitation = r"""<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
