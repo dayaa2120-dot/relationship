@@ -240,15 +240,3 @@ from IPython.display import display, HTML
   </script>
 </body>
 </html>
-"""
-
-with open("moody_date_invitation.html", "w", encoding="utf-8") as f:
-    f.write(html_invitation)
-
-b64_html = base64.b64encode(html_invitation.encode("utf-8")).decode("utf-8")
-display(HTML(f"""
-<iframe
-  src="data:text/html;base64,{b64_html}"
-  style="width: 100%; max-width: 440px; height: 520px; border: none; border-radius: 20px; background: #0b1110;"
-></iframe>
-"""))
